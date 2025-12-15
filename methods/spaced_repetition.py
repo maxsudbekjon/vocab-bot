@@ -67,5 +67,6 @@ class SpacedRepetitionMethod(LearningMethod):
             state.correct_in_row = 0
             delta = dt.timedelta(days=7)
 
-        state.next_review_at = now + delta
+        today = dt.date.today()
+        state.next_review_date = today + dt.timedelta(days=3)
         await session.flush()

@@ -9,6 +9,7 @@ async def get_or_create_user(session: AsyncSession, user_id: int, chat_id: int) 
         if user.chat_id != chat_id:
             user.chat_id = chat_id
         return user
+    
     user = User(id=user_id, chat_id=chat_id)
     session.add(user)
     await session.flush()

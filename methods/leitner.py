@@ -68,5 +68,6 @@ class LeitnerMethod(LearningMethod):
             state.box = 1
 
         days = {1: 1, 2: 3, 3: 7, 4: 14, 5: 30}.get(state.box or 1, 30)
-        state.next_review_at = now + dt.timedelta(days=days)
+        today = dt.date.today()
+        state.next_review_date = today + dt.timedelta(days=3)
         await session.flush()

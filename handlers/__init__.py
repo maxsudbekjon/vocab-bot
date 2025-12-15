@@ -1,4 +1,4 @@
-from . import start, menu, groups, words, methods, tests, review
+from . import start, menu, groups, words, methods, tests, review, study
 
 __all__ = [
     "start",
@@ -8,4 +8,5 @@ __all__ = [
     "methods",
     "tests",
     "review",
+    "study",
 ]

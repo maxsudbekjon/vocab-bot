@@ -17,7 +17,7 @@ from keyboards.tests import question_keyboard
 from keyboards.main import main_menu_kb
 
 router = Router()
-TIME_LIMIT_SECONDS = 7
+TIME_LIMIT_SECONDS = 10
 
 
 class TestState(StatesGroup):

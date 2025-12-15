@@ -4,7 +4,7 @@ from aiogram.fsm.storage.memory import MemoryStorage
 from aiogram.client.default import DefaultBotProperties
 from config import settings
 from db.session import init_db
-from handlers import start, menu, groups, words, methods, tests, review
+from handlers import start, menu, groups, words, methods, tests, review, study
 from services.scheduler import setup_scheduler
 
 async def main():
@@ -22,6 +22,7 @@ async def main():
     dp.include_router(methods.router)
     dp.include_router(tests.router)
     dp.include_router(review.router)
+    dp.include_router(study.router)
 
     setup_scheduler(bot)
 

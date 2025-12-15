@@ -54,5 +54,6 @@ class FixedIntervalMethod(LearningMethod):
             await session.flush()
 
         # har safar 7 kunga suramiz, xatomi-tog'rimi ahamiyatsiz
-        state.next_review_at = now + dt.timedelta(days=7)
+        today = dt.date.today()
+        state.next_review_date = today + dt.timedelta(days=3)
         await session.flush()

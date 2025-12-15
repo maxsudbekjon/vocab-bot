@@ -51,5 +51,6 @@ class WaterfallMethod(LearningMethod):
 
         # oddiy: to'g'ri bo'lsa 14 kunga, xato bo'lsa 3 kunga
         delta = dt.timedelta(days=14 if is_correct else 3)
-        state.next_review_at = now + delta
+        today = dt.date.today()
+        state.next_review_date = today + dt.timedelta(days=3)
         await session.flush()

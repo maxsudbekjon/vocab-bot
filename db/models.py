@@ -1,5 +1,5 @@
 import datetime as dt
-from sqlalchemy import String, DateTime, ForeignKey, Integer, BigInteger, Text
+from sqlalchemy import JSON, Date, String, DateTime, ForeignKey, Integer, BigInteger, Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from .base import Base
 
@@ -12,7 +12,18 @@ class User(Base):
     created_at: Mapped[dt.datetime] = mapped_column(DateTime, default=dt.datetime.utcnow)
 
     groups: Mapped[list["Group"]] = relationship(back_populates="owner")
+class UserReviewSettings(Base):
+    __tablename__ = "user_review_settings"
 
+    user_id = mapped_column(ForeignKey("users.id"), primary_key=True)
+
+    # ["08:00", "09:00", "11:00", "14:00", "18:00"]
+    review_slots = mapped_column(JSON, default=list)
+
+    timezone = mapped_column(String(50), default="Asia/Tashkent")
+
+    # spam protection
+    last_notified_at = mapped_column(DateTime, nullable=True)
 
 class Group(Base):
     __tablename__ = "groups"
@@ -47,7 +58,7 @@ class LearningState(Base):
     user_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
     word_id: Mapped[int] = mapped_column(ForeignKey("words.id"))
     method: Mapped[str] = mapped_column(String(50))
-    next_review_at: Mapped[dt.datetime] = mapped_column(DateTime)
+    next_review_at: Mapped[dt.datetime] = mapped_column(Date, nullable=False)
     correct_in_row: Mapped[int] = mapped_column(Integer, default=0)
     box: Mapped[int | None] = mapped_column(Integer, nullable=True)
 
